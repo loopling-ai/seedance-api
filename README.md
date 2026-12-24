@@ -1,0 +1,219 @@
+# Seedance API
+
+Every Seedance model on one REST API and one key: Seedance 2.6, 2.6 Flash, 2.5, 2.5 Flash, 2.0, 2.0 Fast and 2.0 Mini. Text, a picture, or reference images, videos and sounds in; an MP4 with sound out. You pay per second of video, <!-- prices:start below model=seedance-2.6 -->23%<!-- prices:end --> below official, <!-- prices:start below model=seedance-2.6 tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days.
+
+loopling is an independent service, not affiliated with ByteDance.
+
+[Get a key](https://loopling.ai/developers/keys) · [Guides](#guides) · [Every price](https://loopling.ai/developers/pricing) · [Models as JSON](https://loopling.ai/v1/models)
+
+## Which model
+
+| You want | Send as `model` |
+| --- | --- |
+| A place to start: 480p to 1080p, up to 30 seconds | `seedance-2.6-flash` |
+| The newest full model, up to 4K, up to 50 references | `seedance-2.6` |
+| A 480p draft first, then the same shot at 1080p or 4K | `seedance-2.5` |
+| A lower price per second: up to 15 seconds, 480p or 720p | `seedance-2.0-mini` |
+| 4K for less than 2.5 or 2.6, up to 15 seconds | `seedance-2.0` |
+
+All seven take the same request to the same endpoint. To change model, change one field. [Try one prompt on several](docs/prompts.md#try-one-prompt-on-several-models).
+
+## What each model takes
+
+<!-- prices:start limits models=seedance-2.6*,seedance-2.5*,seedance-2.0* -->
+| Model | `model` | Resolutions | Length | Frames | References | Does | Sound |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Seedance 2.6 | `seedance-2.6` | 720p, 1080p, 4K | 4–30 s | yes | 30 images, 10 videos, 10 audio | new clip, extend, edit | on or off |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | 480p, 720p, 1080p | 4–30 s | yes | 10 images, 5 videos, 5 audio | new clip, extend, edit | on or off |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | 480p, 720p | 4–30 s | yes | 10 images, 5 videos, 5 audio | new clip, extend, edit | on or off |
+| Seedance 2.5 | `seedance-2.5` | 480p, 720p, 1080p, 4K | 4–30 s | yes | 30 images, 10 videos, 10 audio | new clip, extend, edit | on or off |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | 480p, 720p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
+| Seedance 2.0 | `seedance-2.0` | 480p, 720p, 1080p, 4K | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | 480p, 720p | 4–15 s | yes | 9 images, 3 videos, 3 audio | new clip, extend, edit | on or off |
+<!-- prices:end -->
+
+Frames or references, not both in one request. Aspect ratios on every model: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, and `adaptive` with a first frame.
+
+## Price per second
+
+<!-- prices:start table models=seedance-2.6*,seedance-2.5*,seedance-2.0* -->
+| Model | `model` | 480p | 720p | 1080p | 4K | Length |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | $0.7783 | 4–30 s |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 | $0.0781 | $0.1571 | – | 4–30 s |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | 4–30 s |
+| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | $0.7035 | 4–30 s |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | 4–15 s |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
+
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
+<!-- prices:end -->
+
+Text to video and image to video cost the same. A failed clip costs nothing. A reference video, an extend and an edit bill at [another rate](docs/pricing.md#with-a-reference-video-an-extend-or-an-edit).
+
+## Quickstart
+
+1. Sign in at [loopling.ai/developers/keys](https://loopling.ai/developers/keys), add funds once (from $10), create a key.
+2. `export LOOPLING_API_KEY="lpl_…"`
+3. Run one of these. Each makes a 5-second clip at 720p, for <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=5 -->$0.40<!-- prices:end -->.
+
+### curl
+
+```bash
+# Text to video. Needs LOOPLING_API_KEY, curl and jq.
+API=https://loopling.ai/v1/video/generations
+
+# 1. Submit and keep the id
+R=$(curl -s $API \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedance-2.6-flash",
+    "prompt": "A red tram climbs a steep street in the rain at dusk, windows glowing, the camera tracking beside it. Wheels on wet rails, soft rain.",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration": 5
+  }')
+ID=$(echo "$R" | jq -r '.id // empty')
+[ -n "$ID" ] || { echo "$R"; exit 1; }
+
+# 2. Poll every 5 seconds
+while :; do
+  S=$(curl -s "$API/$ID" -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r '.status // .error.message')
+  case $S in queued | running) sleep 5 ;; *) break ;; esac
+done
+[ "$S" = succeeded ] || { echo "Generation $ID ended: $S"; exit 1; }
+
+# 3. Download
+curl -fsL "$API/$ID/content" -H "Authorization: Bearer $LOOPLING_API_KEY" -o tram.mp4
+echo "Saved tram.mp4"
+```
+
+### Python
+
+```python
+"""Text to video. Needs LOOPLING_API_KEY and the requests package."""
+import os
+import time
+
+import requests
+
+API = "https://loopling.ai/v1/video/generations"
+HEADERS = {"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"}
+
+# 1. Submit
+res = requests.post(
+    API,
+    headers=HEADERS,
+    json={
+        "model": "seedance-2.6-flash",
+        "prompt": "A red tram climbs a steep street in the rain at dusk, windows glowing, the camera tracking beside it. Wheels on wet rails, soft rain.",
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 5,
+    },
+)
+if res.status_code != 202:
+    raise SystemExit(res.text)  # the error says which field to fix
+generation_id = res.json()["id"]
+
+# 2. Poll every 5 seconds
+while True:
+    poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    poll.raise_for_status()
+    gen = poll.json()
+    if gen["status"] == "succeeded":
+        break
+    if gen["status"] in ("failed", "cancelled"):
+        raise SystemExit(f"{gen['status']}: {(gen.get('error') or {}).get('message', '')}")
+    time.sleep(5)
+
+# 3. Download
+with open("tram.mp4", "wb") as f:
+    f.write(requests.get(gen["video"]["url"]).content)
+print("Saved tram.mp4")
+```
+
+### Node
+
+```javascript
+// Text to video. Needs LOOPLING_API_KEY and Node 18 or later.
+import fs from 'node:fs'
+
+const API = 'https://loopling.ai/v1/video/generations'
+const headers = { Authorization: `Bearer ${process.env.LOOPLING_API_KEY}` }
+
+// 1. Submit
+const res = await fetch(API, {
+  method: 'POST',
+  headers: { ...headers, 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    model: 'seedance-2.6-flash',
+    prompt: 'A red tram climbs a steep street in the rain at dusk, windows glowing, the camera tracking beside it. Wheels on wet rails, soft rain.',
+    aspect_ratio: '16:9',
+    resolution: '720p',
+    duration: 5,
+  }),
+})
+const generation = await res.json()
+if (res.status !== 202) throw new Error(generation.error.message)
+
+// 2. Poll every 5 seconds
+let gen
+for (;;) {
+  const poll = await fetch(`${API}/${generation.id}`, { headers })
+  gen = await poll.json()
+  if (!poll.ok) throw new Error(gen.error.message)
+  if (gen.status === 'succeeded') break
+  if (gen.status === 'failed' || gen.status === 'cancelled') throw new Error(gen.error?.message ?? gen.status)
+  await new Promise((r) => setTimeout(r, 5000))
+}
+
+// 3. Download
+const file = await fetch(gen.video.url)
+await fs.promises.writeFile('tram.mp4', Buffer.from(await file.arrayBuffer()))
+console.log('Saved tram.mp4')
+```
+
+## Guides
+
+| You want to | Guide |
+| --- | --- |
+| Make a clip from a prompt | [Text to video](docs/text-to-video.md) |
+| Open on a picture, or go from one picture to another | [Image to video](docs/image-to-video.md) |
+| Keep a face, a product, a motion or a sound | [Reference to video](docs/reference-to-video.md) |
+| Continue a clip, or change something in it | [Extend and edit](docs/extend-and-edit.md) |
+| Have someone speak, choose the sounds, or make it silent | [Sound and dialogue](docs/sound-and-dialogue.md) |
+| Set the shape, the resolution and the length | [Size and length](docs/size-and-length.md) |
+| Write a prompt that does what you meant | [Prompts](docs/prompts.md) |
+| Send a file from your disk | [Your own files](docs/upload-files.md) |
+| Know when a clip is done | [Polling and webhooks](docs/polling-and-webhooks.md) |
+| Save the clip, get a fresh link, delete it | [Download and keep](docs/download.md) |
+| Handle a refusal or a failed render | [Errors and retries](docs/errors-and-retries.md) |
+| Run many at once | [Rate limits](docs/rate-limits.md) |
+| Know the cost before you send | [Pricing](docs/pricing.md) |
+| Look up a field | [Every parameter](docs/parameters.md) |
+| Move from the official API or from fal | [Migrate](docs/migrate.md) |
+| Build it into an app | [Next.js](docs/nextjs.md) · [FastAPI](docs/fastapi.md) · [A queue worker](docs/queue-worker.md) |
+| Have a coding agent write it | [Coding agents](docs/coding-agents.md) |
+
+One model alone, in depth: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) · [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api). In ComfyUI: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video).
+
+## Questions
+
+**How do I get a Seedance API key?**
+Sign in with Google or an emailed link, make one top-up from $10, create the key. There is no waitlist and no contract, and one key calls all seven models.
+
+**Seedance 2.6 or Seedance 2.5?**
+Both run 4–30 seconds, take up to 50 references, and generate, extend and edit. Seedance 2.6 renders <!-- prices:start sizes model=seedance-2.6 -->720p, 1080p and 4K<!-- prices:end -->. Seedance 2.5 adds 480p and a draft you can promote. At 720p they cost <!-- prices:start rate model=seedance-2.6 resolution=720p -->$0.1945<!-- prices:end --> and <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> a second.
+
+**What is Flash?**
+The same request at a lower price, with up to 20 references in place of 50 and no 4K. At 720p, Seedance 2.6 Flash costs <!-- prices:start rate model=seedance-2.6-flash resolution=720p -->$0.0781<!-- prices:end --> a second.
+
+**Do the clips have a watermark?**
+No. They are kept until you delete them.
+
+## License
+
+MIT for the code here. The API is a paid service under its own [terms](https://loopling.ai/legal/terms).

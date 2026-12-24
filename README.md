@@ -34,7 +34,7 @@ All seven take the same request to the same endpoint. To change model, change on
 
 Frames or references, not both in one request. Aspect ratios on every model: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, and `adaptive` with a first frame.
 
-## Price per second
+## Seedance API price per second
 
 <!-- prices:start table models=seedance-2.6*,seedance-2.5*,seedance-2.0* -->
 | Model | `model` | 480p | 720p | 1080p | 4K | Length |
@@ -202,16 +202,40 @@ One model alone, in depth: [seedance-2.6-api](https://github.com/loopling-ai/see
 
 ## Questions
 
-**How do I get a Seedance API key?**
-Sign in with Google or an emailed link, make one top-up from $10, create the key. There is no waitlist and no contract, and one key calls all seven models.
+### What does the Seedance API cost per second?
 
-**Seedance 2.6 or Seedance 2.5?**
+Pay as you go, audio included:
+
+- Seedance 2.6: <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->
+- Seedance 2.6 Flash: <!-- prices:start line model=seedance-2.6-flash -->$0.0384 a second at 480p, $0.0781 at 720p and $0.1571 at 1080p<!-- prices:end -->
+- Seedance 2.5: <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->
+- Seedance 2.5 Flash: <!-- prices:start line model=seedance-2.5-flash -->$0.0517 a second at 480p and $0.1164 at 720p<!-- prices:end -->
+- Seedance 2.0: <!-- prices:start line model=seedance-2.0 -->$0.0541 a second at 480p, $0.1164 at 720p, $0.2881 at 1080p and $0.5987 at 4K<!-- prices:end -->
+- Seedance 2.0 Fast: <!-- prices:start line model=seedance-2.0-fast -->$0.0433 a second at 480p and $0.0931 at 720p<!-- prices:end -->
+- Seedance 2.0 Mini: <!-- prices:start line model=seedance-2.0-mini -->$0.0270 a second at 480p and $0.0582 at 720p<!-- prices:end -->
+
+### What is the lowest Seedance API price on loopling?
+
+<!-- prices:start below model=seedance-2.6 tier=volume_20k -->29%<!-- prices:end --> below official on every Seedance model, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.6 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.6 -->23%<!-- prices:end -->. The lowest price per second is Seedance 2.0 Mini's, <!-- prices:start line model=seedance-2.0-mini -->$0.0270 a second at 480p and $0.0582 at 720p<!-- prices:end -->.
+
+### How do I get a Seedance API key?
+
+Sign in with Google or an emailed link, make one top-up from $10, create the key. There is no waitlist and no contract, and one key calls all seven models. Step by step: [Seedance 2.6 API access](https://loopling.ai/developers/guides/seedance-2.6-api-access) · [Seedance 2.5 API access](https://loopling.ai/developers/guides/seedance-2.5-api-access).
+
+### Seedance 2.6 or Seedance 2.5?
+
 Both run 4–30 seconds, take up to 50 references, and generate, extend and edit. Seedance 2.6 renders <!-- prices:start sizes model=seedance-2.6 -->720p, 1080p and 4K<!-- prices:end -->. Seedance 2.5 adds 480p and a draft you can promote. At 720p they cost <!-- prices:start rate model=seedance-2.6 resolution=720p -->$0.1945<!-- prices:end --> and <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> a second.
 
-**What is Flash?**
+### What is Flash?
+
 The same request at a lower price, with up to 20 references in place of 50 and no 4K. At 720p, Seedance 2.6 Flash costs <!-- prices:start rate model=seedance-2.6-flash resolution=720p -->$0.0781<!-- prices:end --> a second.
 
-**Do the clips have a watermark?**
+### Can I call the Seedance API from Python or ComfyUI?
+
+Yes. The [quickstart](#quickstart) has the whole Python script, and [FastAPI](docs/fastapi.md) and [Next.js](docs/nextjs.md) have guides of their own. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list every Seedance model and run on the same API key.
+
+### Do the clips have a watermark?
+
 No. They are kept until you delete them.
 
 ## License

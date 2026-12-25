@@ -47,7 +47,7 @@ Frames or references, not both in one request. Aspect ratios on every model: `21
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
 <!-- prices:end -->
 
 What a video costs at each length: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing) and [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing).
@@ -239,6 +239,27 @@ Yes. The [quickstart](#quickstart) has the whole Python script, and [FastAPI](do
 ### Do the clips have a watermark?
 
 No. They are kept until you delete them.
+
+### Can I use my OpenAI SDK or OpenRouter code with Seedance?
+
+Yes. Change three lines: the address, the key and the model.
+
+```python
+import os
+
+from openai import OpenAI
+
+client = OpenAI(base_url="https://loopling.ai/v1", api_key=os.environ["LOOPLING_API_KEY"])
+video = client.videos.create_and_poll(
+    model="seedance-2.6",
+    prompt="A paper lantern drifting over a night harbour, slow dolly in",
+    seconds="8",
+    size="1280x720",
+)
+client.videos.download_content(video.id).write_to_file("lantern.mp4")
+```
+
+As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=8 -->$1.56<!-- prices:end -->. Code for OpenRouter keeps its request: send it to `https://loopling.ai/v1/videos` with `"model": "seedance-2.6"`. Both, step by step: [openai-compatible-video-api](https://github.com/loopling-ai/openai-compatible-video-api).
 
 ## License
 

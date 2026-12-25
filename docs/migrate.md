@@ -1,6 +1,8 @@
 # Move from the official API or from fal
 
-One endpoint, one Bearer key, the model as a field. The request you end up with:
+Code written for the official Seedance API runs here as it is. Set the base URL to `https://loopling.ai/api/v3` and use your loopling key: [the request, and the model names it reads](../README.md#can-i-use-code-written-for-the-official-seedance-api).
+
+Our own endpoint takes every model we have, Seedance and the others. One address, one Bearer key, the model as a field. The request you end up with:
 
 **curl**
 

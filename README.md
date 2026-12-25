@@ -50,7 +50,7 @@ Frames or references, not both in one request. Aspect ratios on every model: `21
 US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
 <!-- prices:end -->
 
-What a video costs at each length: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing) and [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing).
+What a video costs at each length: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing), [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing) and [Seedance 2.0 API pricing](https://loopling.ai/developers/guides/seedance-2.0-api-pricing).
 
 Text to video and image to video cost the same. A failed clip costs nothing. A reference video, an extend and an edit bill at [another rate](docs/pricing.md#with-a-reference-video-an-extend-or-an-edit).
 
@@ -222,7 +222,7 @@ It is <!-- prices:start below model=seedance-2.6 tier=volume_20k -->29%<!-- pric
 
 ### How do I get a Seedance API key?
 
-Sign in with Google or an emailed link, make one top-up from $10, create the key. There is no waitlist and no contract, and one key calls all seven models. Step by step: [Seedance 2.6 API access](https://loopling.ai/developers/guides/seedance-2.6-api-access) · [Seedance 2.5 API access](https://loopling.ai/developers/guides/seedance-2.5-api-access).
+Sign in with Google or an emailed link, make one top-up from $10, create the key. There is no waitlist and no contract, and one key calls all seven models. Step by step: [Seedance 2.6 API access](https://loopling.ai/developers/guides/seedance-2.6-api-access) · [Seedance 2.5 API access](https://loopling.ai/developers/guides/seedance-2.5-api-access) · [Seedance 2.0 API access](https://loopling.ai/developers/guides/seedance-2.0-api-access).
 
 ### Seedance 2.6 or Seedance 2.5?
 

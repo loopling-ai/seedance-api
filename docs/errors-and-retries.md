@@ -121,7 +121,7 @@ After a `202` the clip can still fail. The generation then reads `failed` and no
   "status": "failed",
   "error": {
     "code": "provider_failed",
-    "message": "The provider didn't finish the render. Nothing was charged; retry with a new Idempotency-Key.",
+    "message": "The render didn't finish. Nothing was charged; retry with a new Idempotency-Key.",
     "reason": "render_failed",
     "retryable": true,
     "retry_after_seconds": 0

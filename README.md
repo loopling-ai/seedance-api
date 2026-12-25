@@ -50,6 +50,8 @@ Frames or references, not both in one request. Aspect ratios on every model: `21
 US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
 
+What a video costs at each length: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing) and [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing).
+
 Text to video and image to video cost the same. A failed clip costs nothing. A reference video, an extend and an edit bill at [another rate](docs/pricing.md#with-a-reference-video-an-extend-or-an-edit).
 
 ## Quickstart

@@ -1,6 +1,6 @@
 # Seedance API
 
-Every Seedance model on one REST API and one key: Seedance 2.6, 2.6 Flash, 2.5, 2.5 Flash, 2.0, 2.0 Fast and 2.0 Mini. Text, a picture, or reference images, videos and sounds in; an MP4 with sound out. You pay per second of video, <!-- prices:start below model=seedance-2.6 -->23%<!-- prices:end --> below official, <!-- prices:start below model=seedance-2.6 tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days.
+Every Seedance model on one REST API and one key: Seedance 2.6, 2.6 Flash, 2.5, 2.5 Flash, 2.0, 2.0 Fast and 2.0 Mini. One at a time: [2.6](https://github.com/loopling-ai/seedance-2.6-api), [2.5](https://github.com/loopling-ai/seedance-2.5-api), [2.0](https://github.com/loopling-ai/seedance-2.0-api). Text, a picture, or reference images, videos and sounds in; an MP4 with sound out. You pay per second of video, <!-- prices:start below model=seedance-2.6 -->23%<!-- prices:end --> below official, <!-- prices:start below model=seedance-2.6 tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days.
 
 loopling is an independent service, not affiliated with ByteDance.
 
@@ -218,7 +218,7 @@ Pay as you go, audio included:
 
 ### What is the lowest Seedance API price on loopling?
 
-<!-- prices:start below model=seedance-2.6 tier=volume_20k -->29%<!-- prices:end --> below official on every Seedance model, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.6 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.6 -->23%<!-- prices:end -->. The lowest price per second is Seedance 2.0 Mini's, <!-- prices:start line model=seedance-2.0-mini -->$0.0270 a second at 480p and $0.0582 at 720p<!-- prices:end -->.
+It is <!-- prices:start below model=seedance-2.6 tier=volume_20k -->29%<!-- prices:end --> below official on every Seedance model, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.6 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.6 -->23%<!-- prices:end -->. The lowest price per second is Seedance 2.0 Mini's, <!-- prices:start line model=seedance-2.0-mini -->$0.0270 a second at 480p and $0.0582 at 720p<!-- prices:end -->.
 
 ### How do I get a Seedance API key?
 

@@ -240,6 +240,39 @@ Yes. The [quickstart](#quickstart) has the whole Python script, and [FastAPI](do
 
 No. They are kept until you delete them.
 
+### Can I use code written for the official Seedance API?
+
+Yes. Change the address and the key. The model's name and the rest of the request stay.
+
+```bash
+curl https://loopling.ai/api/v3/contents/generations/tasks \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedance-2-6-261215",
+    "content": [
+      {"type": "text", "text": "A paper lantern drifting over a night harbour, slow dolly in"}
+    ],
+    "resolution": "720p",
+    "ratio": "16:9",
+    "duration": 8
+  }'
+```
+
+Read the task at the same path with its `id` at the end, until `status` is `succeeded`. The clip is at `content.video_url`. As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=8 -->$1.56<!-- prices:end -->. What it reads and what it refuses: [Seedance format](https://loopling.ai/developers/docs/seedance-format).
+
+The names it reads, with the date at the end or without:
+
+| In your code | Here |
+| --- | --- |
+| `seedance-2-6-261215` | `seedance-2.6` |
+| `seedance-2-6-flash-261215` | `seedance-2.6-flash` |
+| `seedance-2-5-260628` | `seedance-2.5` |
+| `seedance-2-5-flash-261115` | `seedance-2.5-flash` |
+| `seedance-2-0-260128` | `seedance-2.0` |
+| `seedance-2-0-fast-260128` | `seedance-2.0-fast` |
+| `seedance-2-0-mini-260615` | `seedance-2.0-mini` |
+
 ### Can I use my OpenAI SDK or OpenRouter code with Seedance?
 
 Yes. Change three lines: the address, the key and the model.

@@ -286,3 +286,5 @@ print(res.json()["id"])
 | `conflicting_references` | Frames and `reference_*` lists cannot share a request. To keep a character without fixing the first frame, use [references](reference-to-video.md) alone. |
 
 A render that ends `failed` with `reason: "mode_mismatch"` had a prompt that describes something other than the picture. Write what happens from the picture on, or send the picture as a reference.
+
+What Kling, HappyWan, PixVerse and the other models on the same key take, and their price a second: [Image to video API](https://loopling.ai/developers/guides/image-to-video-api).

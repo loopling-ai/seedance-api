@@ -58,7 +58,9 @@ Create a key for it alone on [API keys](https://loopling.ai/developers/keys), wi
 
 ## An agent that makes videos
 
-To let an agent call Seedance as a tool, give it one function: a prompt in, an id out, and a second to read the id. A schema that matches the API:
+In Claude Code, Codex, Cursor and Gemini CLI that tool is ready: our [video generation MCP server](https://github.com/loopling-ai/video-generation-mcp), with no API key.
+
+In an agent you build yourself, give it one function: a prompt in, an id out, and a second to read the id. A schema that matches the API:
 
 ```json
 {

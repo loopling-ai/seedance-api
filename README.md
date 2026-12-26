@@ -56,6 +56,19 @@ Text to video and image to video cost the same. A failed clip costs nothing. A r
 
 ## Quickstart
 
+### Seedance in Claude Code, Codex and Cursor
+
+Add our MCP server, sign in with your browser, and ask for a clip in the chat, from words or from your own picture. You need no API key, only one top-up, from $10.
+
+```bash
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
+codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+```
+
+Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
+
+### Seedance from your own code
+
 1. Sign in at [loopling.ai/developers/keys](https://loopling.ai/developers/keys), add funds once (from $10), create a key.
 2. `export LOOPLING_API_KEY="lpl_…"`
 3. Run one of these. Each makes a 5-second clip at 720p, for <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=5 -->$0.40<!-- prices:end -->.

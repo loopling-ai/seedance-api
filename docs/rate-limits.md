@@ -1,9 +1,9 @@
 # Rate limits
 
-An account runs 20 generations at once. Keep your own line behind them, and start the next as one ends:
+An account runs 50 generations at once. Keep your own line behind them, and start the next as one ends:
 
 ```python
-"""Many prompts, side by side, at most 20 at once. Needs LOOPLING_API_KEY and the requests package."""
+"""Many prompts, side by side, at most 50 at once. Needs LOOPLING_API_KEY and the requests package."""
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -12,7 +12,7 @@ import requests
 
 API = "https://loopling.ai/v1/video/generations"
 HEADERS = {"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"}
-AT_ONCE = 20  # the account's limit, over all its keys
+AT_ONCE = 50  # the account's limit, over all its keys
 RUN = "seasons-1"  # run again under this name: the same clips come back, none is paid twice. New name, new clips.
 
 PROMPTS = {
@@ -54,14 +54,14 @@ For a line that survives a restart, see [the queue worker](queue-worker.md).
 
 | Limit | Counted for | Over it |
 | --- | --- | --- |
-| 20 generations at once | The account, over all its keys | `429 concurrency_limit` |
+| 50 generations at once | The account, over all its keys | `429 concurrency_limit` |
 | 120 requests a minute | Each key. Status reads and `/v1/models` are not counted | `429 rate_limit_exceeded` |
 | 1,200 status reads a minute | Each key | `429 rate_limit_exceeded` |
 | 2 uploads at once | Each key | `429` |
 | 15 videos an hour refused by the content check | Each `user` you name | `429 content_check_limit` |
 | 150 videos an hour refused by the content check | The account | `429 content_check_limit` |
 
-Twenty clips polled every 5 seconds make 240 status reads a minute, well inside the limit.
+Fifty clips polled every 5 seconds make 600 status reads a minute, half the limit.
 
 ## Wait as long as you are told
 

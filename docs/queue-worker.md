@@ -1,6 +1,6 @@
 # Seedance in a queue worker
 
-A worker that keeps 20 clips going, survives a restart and pays for each clip once. One file, SQLite, no broker:
+A worker that keeps 50 clips going, survives a restart and pays for each clip once. One file, SQLite, no broker:
 
 ```python
 """A render queue in one file: SQLite keeps the jobs, this process runs them, and a restart loses nothing.
@@ -20,7 +20,7 @@ import time
 import requests
 
 API = "https://loopling.ai/v1/video/generations"
-AT_ONCE = 20  # the account's limit, over all its keys
+AT_ONCE = 50  # the account's limit, over all its keys
 ATTEMPTS = 3
 
 db = sqlite3.connect("clips.db", isolation_level=None)
@@ -131,6 +131,6 @@ The same shape, in two kinds of job. Do not hold a worker for the length of a re
 
 With a [webhook](polling-and-webhooks.md#be-told-webhook_url) there is no `check` at all. Keep one slow sweep over clips with no ending yet, for the day your receiver was down.
 
-- **At most 20 at once** over the account. On `429 concurrency_limit`, put the job back for `Retry-After` seconds and do not count it as an attempt.
+- **At most 50 at once** over the account. On `429 concurrency_limit`, put the job back for `Retry-After` seconds and do not count it as an attempt.
 - **On `402`, stop the line.** No job can run until the balance or the key's limit is raised.
 - **Copy the file if you need it on your own storage.** Otherwise the id is enough: loopling keeps the clip [until you delete it](download.md).

@@ -15,7 +15,7 @@ import time
 import requests
 
 API = "https://loopling.ai/v1/video/generations"
-AT_ONCE = 20  # the account's limit, over all its keys
+AT_ONCE = 50  # the account's limit, over all its keys
 ATTEMPTS = 3
 
 db = sqlite3.connect("clips.db", isolation_level=None)

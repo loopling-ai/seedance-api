@@ -1,4 +1,4 @@
-"""Many prompts, side by side, at most 20 at once. Needs LOOPLING_API_KEY and the requests package."""
+"""Many prompts, side by side, at most 50 at once. Needs LOOPLING_API_KEY and the requests package."""
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -7,7 +7,7 @@ import requests
 
 API = "https://loopling.ai/v1/video/generations"
 HEADERS = {"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"}
-AT_ONCE = 20  # the account's limit, over all its keys
+AT_ONCE = 50  # the account's limit, over all its keys
 RUN = "seasons-1"  # run again under this name: the same clips come back, none is paid twice. New name, new clips.
 
 PROMPTS = {

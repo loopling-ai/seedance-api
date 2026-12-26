@@ -2,7 +2,9 @@
 
 Code written for the official Seedance API runs here as it is. Set the base URL to `https://loopling.ai/api/v3` and use your loopling key: [the request, and the model names it reads](../README.md#can-i-use-code-written-for-the-official-seedance-api).
 
-Our own endpoint takes every model we have, Seedance and the others. One address, one Bearer key, the model as a field. The request you end up with:
+Code written for [fal](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/fal-ai-alternative-for-video-generation.md) or [Replicate](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/replicate-alternative-for-video-generation.md) can stay as it is too: change the address and the key.
+
+The rest of this page moves a call to our own endpoint, which takes every model we have, Seedance and the others. One address, one Bearer key, the model as a field. The request you end up with:
 
 **curl**
 

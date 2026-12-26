@@ -273,9 +273,9 @@ The names it reads, with the date at the end or without:
 | `seedance-2-0-fast-260128` | `seedance-2.0-fast` |
 | `seedance-2-0-mini-260615` | `seedance-2.0-mini` |
 
-### Can I use my OpenAI SDK or OpenRouter code with Seedance?
+### Can I use my OpenAI, OpenRouter, Replicate or fal code with Seedance?
 
-Yes. Change three lines: the address, the key and the model.
+Yes. With the OpenAI SDK, change three lines: the address, the key and the model.
 
 ```python
 import os
@@ -292,7 +292,7 @@ video = client.videos.create_and_poll(
 client.videos.download_content(video.id).write_to_file("lantern.mp4")
 ```
 
-As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=8 -->$1.56<!-- prices:end -->. Code for OpenRouter keeps its request: send it to `https://loopling.ai/v1/videos` with `"model": "seedance-2.6"`. Both, step by step: [openai-compatible-video-api](https://github.com/loopling-ai/openai-compatible-video-api).
+As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=8 -->$1.56<!-- prices:end -->. Code for [OpenRouter](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/openrouter-video-generation-alternative.md), [Replicate](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/replicate-alternative-for-video-generation.md) or [fal](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/fal-ai-alternative-for-video-generation.md) changes two, the address and the key, and the model keeps its name.
 
 ## License
 

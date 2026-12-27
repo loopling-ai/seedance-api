@@ -1,6 +1,6 @@
 # Seedance API
 
-Every Seedance model on one REST API and one key: Seedance 2.6, 2.6 Flash, 2.5, 2.5 Flash, 2.0, 2.0 Fast and 2.0 Mini. One at a time: [2.6](https://github.com/loopling-ai/seedance-2.6-api), [2.5](https://github.com/loopling-ai/seedance-2.5-api), [2.0](https://github.com/loopling-ai/seedance-2.0-api). Text, a picture, or reference images, videos and sounds in; an MP4 with sound out. You pay per second of video, at least <!-- prices:start below model=seedance-2.5-flash -->23%<!-- prices:end --> below official and <!-- prices:start below model=seedance-2.5-flash tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days.
+Every Seedance model on one REST API and one key: Seedance 2.6, 2.6 Flash, 2.5, 2.5 Flash, 2.0, 2.0 Fast and 2.0 Mini. One at a time: [2.6](https://github.com/loopling-ai/seedance-2.6-api), [2.5](https://github.com/loopling-ai/seedance-2.5-api), [2.0](https://github.com/loopling-ai/seedance-2.0-api). Text, a picture, or reference images, videos and sounds in; an MP4 with sound out. You pay per second of video, <!-- prices:start below model=seedance-2.5-flash -->23%<!-- prices:end --> to <!-- prices:start below model=seedance-2.0-fast -->33%<!-- prices:end --> below the official price.
 
 loopling is an independent service, not affiliated with ByteDance.
 
@@ -47,7 +47,7 @@ Frames or references, not both in one request. Aspect ratios on every model: `21
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 | $0.0810 | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 What a video costs at each length: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing), [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing) and [Seedance 2.0 API pricing](https://loopling.ai/developers/guides/seedance-2.0-api-pricing).
@@ -219,7 +219,7 @@ One model alone, in depth: [seedance-2.6-api](https://github.com/loopling-ai/see
 
 ### What does the Seedance API cost per second?
 
-Pay as you go, audio included:
+Audio included:
 
 - Seedance 2.6: <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->
 - Seedance 2.6 Flash: <!-- prices:start line model=seedance-2.6-flash -->$0.0384 a second at 480p, $0.0781 at 720p and $0.1571 at 1080p<!-- prices:end -->
@@ -231,7 +231,7 @@ Pay as you go, audio included:
 
 ### What is the lowest Seedance API price on loopling?
 
-It is at least <!-- prices:start below model=seedance-2.5-flash tier=volume_20k -->29%<!-- prices:end --> below official on every Seedance model, from $5,000 of top-ups in the last 30 days. From $1,000 it is at least <!-- prices:start below model=seedance-2.5-flash tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.5-flash -->23%<!-- prices:end -->. Seedance 2.0 Fast is <!-- prices:start below model=seedance-2.0-fast -->33%<!-- prices:end --> below for every account. The lowest price per second is Seedance 2.0 Mini's, <!-- prices:start line model=seedance-2.0-mini -->$0.0270 a second at 480p and $0.0582 at 720p<!-- prices:end -->.
+Seedance 2.0 Mini’s: <!-- prices:start line model=seedance-2.0-mini -->$0.0270 a second at 480p and $0.0582 at 720p<!-- prices:end -->. Every Seedance model is <!-- prices:start below model=seedance-2.5-flash -->23%<!-- prices:end --> to <!-- prices:start below model=seedance-2.0-fast -->33%<!-- prices:end --> below the official price: [both prices side by side](docs/pricing.md#beside-the-official-price).
 
 ### How do I get a Seedance API key?
 

@@ -116,7 +116,7 @@ Give each key a spending limit on [API keys](https://loopling.ai/developers/keys
 
 ```bash
 curl -s https://loopling.ai/v1/me \
-  -H "Authorization: Bearer $LOOPLING_API_KEY" | jq '{key, volume_tier}'
+  -H "Authorization: Bearer $LOOPLING_API_KEY" | jq .key
 ```
 
 `key.ink_limit` and `key.ink_charged` are in cents.

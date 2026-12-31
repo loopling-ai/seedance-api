@@ -34,7 +34,7 @@ All seven take the same request to the same endpoint. To change model, change on
 
 Frames or references, not both in one request. Aspect ratios on every model: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, and `adaptive` with a first frame.
 
-## Seedance API price per second
+## Seedance API pricing per second
 
 <!-- prices:start table models=seedance-2.6*,seedance-2.5*,seedance-2.0* -->
 | Model | `model` | 480p | 720p | 1080p | 4K | Length |

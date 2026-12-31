@@ -1,6 +1,6 @@
 # Seedance API
 
-loopling sells every Seedance model on one REST API and one key, pay as you go, with no subscription: Seedance 2.6, 2.6 Flash, 2.5, 2.5 Flash, 2.0, 2.0 Fast and 2.0 Mini. One at a time: [2.6](https://github.com/loopling-ai/seedance-2.6-api), [2.5](https://github.com/loopling-ai/seedance-2.5-api), [2.0](https://github.com/loopling-ai/seedance-2.0-api). Text, a picture, or reference images, videos and sounds in; an MP4 with sound out. You pay per second of video, <!-- prices:start below model=seedance-2.5-flash -->23%<!-- prices:end --> to <!-- prices:start below model=seedance-2.0-fast -->33%<!-- prices:end --> below the official price.
+loopling sells every Seedance model on one REST API and one key, pay as you go, with no subscription: Seedance 2.6 from <!-- prices:start rate model=seedance-2.6 resolution=720p -->$0.1690<!-- prices:end --> per second, 2.6 Flash from <!-- prices:start rate model=seedance-2.6-flash resolution=480p -->$0.0384<!-- prices:end -->, Seedance 2.5 from <!-- prices:start rate model=seedance-2.5 resolution=480p -->$0.0775<!-- prices:end -->, 2.5 Flash from <!-- prices:start rate model=seedance-2.5-flash resolution=480p -->$0.0517<!-- prices:end -->, Seedance 2.0 from <!-- prices:start rate model=seedance-2.0 resolution=480p -->$0.0541<!-- prices:end -->, 2.0 Fast from <!-- prices:start rate model=seedance-2.0-fast resolution=480p -->$0.0375<!-- prices:end --> and 2.0 Mini from <!-- prices:start rate model=seedance-2.0-mini resolution=480p -->$0.0270<!-- prices:end -->. One at a time: [2.6](https://github.com/loopling-ai/seedance-2.6-api), [2.5](https://github.com/loopling-ai/seedance-2.5-api), [2.0](https://github.com/loopling-ai/seedance-2.0-api). Text, a picture, or reference images, videos and sounds in; an MP4 with sound out. You pay per second of video, <!-- prices:start below model=seedance-2.5-flash -->23%<!-- prices:end --> to <!-- prices:start below model=seedance-2.0-fast -->33%<!-- prices:end --> below the official price.
 
 loopling is an independent service, not affiliated with ByteDance.
 
@@ -35,6 +35,8 @@ All seven take the same request to the same endpoint. To change model, change on
 Frames or references, not both in one request. Aspect ratios on every model: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, and `adaptive` with a first frame.
 
 ## Seedance API pricing per second
+
+The Seedance 2.6 API costs <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end --> on loopling. The Seedance 2.5 API costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->.
 
 <!-- prices:start table models=seedance-2.6*,seedance-2.5*,seedance-2.0* -->
 | Model | `model` | 480p | 720p | 1080p | 4K | Length |

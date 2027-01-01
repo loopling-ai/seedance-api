@@ -5,13 +5,12 @@ Retry what can succeed, fix what cannot, and never render the same clip twice by
 ```python
 """Submit once, whatever the network does. Needs LOOPLING_API_KEY and the requests package.
 
-429 and 500: wait, then send the same request with the same Idempotency-Key.
-502 and 503: wait, then send it with a new key, unless the answer says retryable: false.
+No answer, 429, 500, 502, 503: wait, then send the same request with the same Idempotency-Key, unless it says retryable: false.
+A 202 that already reads "failed": an earlier try failed and cost nothing. Only then a new key.
 Any other error: the request has to change first.
 """
 import os
 import time
-import uuid
 
 import requests
 
@@ -19,28 +18,32 @@ API = "https://loopling.ai/v1/video/generations"
 HEADERS = {"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"}
 
 
-def submit(body: dict, attempts: int = 6) -> dict:
-    key = str(uuid.uuid4())
+def submit(job: str, body: dict, attempts: int = 8) -> dict:
+    key, failed = job, 0  # your own name for the clip: run the script again and it finds the same one
     for attempt in range(attempts):
         wait = 2 ** attempt
         try:
-            res = requests.post(API, headers={**HEADERS, "Idempotency-Key": key}, json=body, timeout=180)
-        except requests.RequestException:
-            time.sleep(wait)  # it may have arrived: the same key finds it
+            res = requests.post(API, headers={**HEADERS, "Idempotency-Key": key}, json=body, timeout=240)
+            answer = res.json()
+        except (requests.RequestException, ValueError):
+            time.sleep(wait)  # it may still become a clip: the same key finds it, a new one would pay for a second
             continue
+        error = answer.get("error") or {}
+        again = error.get("retryable", res.status_code >= 429)
         if res.status_code == 202:
-            return res.json()
-        error = res.json()["error"]
-        if res.status_code in (502, 503) and error.get("retryable", True):
-            key = str(uuid.uuid4())  # the old key may be bound to a failed generation
-        elif res.status_code not in (429, 500) and not error.get("retryable"):
+            if answer["status"] != "failed" or not again:
+                return answer
+            failed += 1
+            key = f"{job}.{failed}"  # the old key stays with the failed one
+            continue
+        if not again:
             raise RuntimeError(f"{error['code']} ({error.get('param', 'no field')}): {error['message']}")
         time.sleep(float(res.headers.get("Retry-After", wait)))
-    raise RuntimeError(f"no answer after {attempts} attempts")
+    raise RuntimeError("no clip yet: run it again with the same job")
 
 
 if __name__ == "__main__":
-    generation = submit({
+    generation = submit("lighthouse-001", {
         "model": "seedance-2.6-flash",
         "prompt": "A lighthouse beam sweeps over a stormy sea at night, waves breaking on the rocks below",
         "resolution": "720p",
@@ -84,8 +87,8 @@ Branch on `code`. Log `message` and `request_id`. `param` names the field to fix
 | `422` | `content_rejected` | No. Change what `param` names |
 | `429` | `rate_limit_exceeded`, `concurrency_limit`, `source_busy`, `reference_busy` | After `Retry-After`, same `Idempotency-Key` |
 | `500` | `internal_error` | With backoff, same `Idempotency-Key` |
-| `502` | `provider_error` | Only if `retryable` is `true`, with a **new** `Idempotency-Key` |
-| `503` | `provider_unavailable` | After `Retry-After`, with a **new** `Idempotency-Key` |
+| `502` | `provider_error` | Only if `retryable` is `true`, same `Idempotency-Key` |
+| `503` | `provider_unavailable` | After `Retry-After`, same `Idempotency-Key`, unless `retryable` is `false` |
 
 None of these is charged.
 
@@ -109,7 +112,8 @@ curl https://loopling.ai/v1/video/generations \
 - One key for each clip you mean to make: an order number and a shot number work well.
 - 1 to 128 letters, digits, `.` `_` `:` `-`.
 - A repeat answers with the header `Idempotent-Replayed: true`.
-- After a `422`, `502` or `503` the old key may be tied to a failed generation. Sending it again returns that failure, so take a new key.
+- Keep the key through every retry, whatever the answer was. A submit that got no answer can still become a clip minutes later: the same key gets you that one, a new key pays for a second.
+- Take a new key only when the answer is a `202` that already reads `"status": "failed"`. An earlier try failed under the old key, and cost nothing.
 
 ## A clip that fails later
 

@@ -15,8 +15,9 @@ and https://loopling.ai/developers/docs/get-video-generation.md
 - Wait: GET /video/generations/{id} every 5 seconds until status is succeeded, failed or
   cancelled. No timeout of your own.
 - Download: GET /video/generations/{id}/content, following the redirect.
-- Send an Idempotency-Key with every submit. Retry 429 and 500 with the same key after
-  Retry-After. Retry 502 and 503 with a new key, unless retryable is false. Fix any other
+- Send an Idempotency-Key with every submit, and the same one with every retry of it: after
+  no answer, 429, 500, 502 or 503, once Retry-After has passed, unless retryable is false.
+  Take a new key only when the answer is a 202 that already reads "failed". Fix any other
   error, never resend it.
 - Use seedance-2.6-flash at 480p while building. Take limits and prices from
   GET /models (no key needed), never from memory.

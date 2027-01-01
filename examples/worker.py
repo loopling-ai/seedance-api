@@ -34,7 +34,7 @@ def update(name: str, **fields) -> None:
 
 
 def again(job: sqlite3.Row, wait: float, detail: str) -> None:
-    """Another attempt, under a new Idempotency-Key, or the end of the job."""
+    """Another attempt, or the end of the job."""
     if job["attempt"] >= ATTEMPTS:
         update(job["name"], state="failed", detail=detail)
     else:
@@ -42,14 +42,16 @@ def again(job: sqlite3.Row, wait: float, detail: str) -> None:
 
 
 def submit(job: sqlite3.Row) -> None:
-    key = f"{job['name']}-{job['attempt']}"  # one key an attempt: a crash after the POST finds the same generation
+    # One key until a clip is seen failed, and then that clip's id beside the name: a lost answer or a crash finds the same clip.
+    key = "-".join(filter(None, (job["name"], job["generation_id"])))
     try:
-        res = requests.post(API, headers=headers(**{"Idempotency-Key": key}), json=json.loads(job["body"]), timeout=180)
-    except requests.RequestException as err:
+        res = requests.post(API, headers=headers(**{"Idempotency-Key": key}), json=json.loads(job["body"]), timeout=240)
+        answer = res.json()
+    except (requests.RequestException, ValueError) as err:
         return update(job["name"], not_before=time.time() + 5, detail=str(err))
     if res.status_code == 202:
-        return update(job["name"], state="running", generation_id=res.json()["id"])
-    error, wait = res.json()["error"], float(res.headers.get("Retry-After", 10))
+        return update(job["name"], state="running", generation_id=answer["id"])
+    error, wait = answer["error"], float(res.headers.get("Retry-After", 10))
     if res.status_code in (429, 500):
         update(job["name"], not_before=time.time() + wait, detail=error["message"])
     elif error.get("retryable", res.status_code in (502, 503)):

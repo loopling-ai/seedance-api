@@ -39,7 +39,7 @@ def update(name: str, **fields) -> None:
 
 
 def again(job: sqlite3.Row, wait: float, detail: str) -> None:
-    """Another attempt, under a new Idempotency-Key, or the end of the job."""
+    """Another attempt, or the end of the job."""
     if job["attempt"] >= ATTEMPTS:
         update(job["name"], state="failed", detail=detail)
     else:
@@ -47,14 +47,16 @@ def again(job: sqlite3.Row, wait: float, detail: str) -> None:
 
 
 def submit(job: sqlite3.Row) -> None:
-    key = f"{job['name']}-{job['attempt']}"  # one key an attempt: a crash after the POST finds the same generation
+    # One key until a clip is seen failed, and then that clip's id beside the name: a lost answer or a crash finds the same clip.
+    key = "-".join(filter(None, (job["name"], job["generation_id"])))
     try:
-        res = requests.post(API, headers=headers(**{"Idempotency-Key": key}), json=json.loads(job["body"]), timeout=180)
-    except requests.RequestException as err:
+        res = requests.post(API, headers=headers(**{"Idempotency-Key": key}), json=json.loads(job["body"]), timeout=240)
+        answer = res.json()
+    except (requests.RequestException, ValueError) as err:
         return update(job["name"], not_before=time.time() + 5, detail=str(err))
     if res.status_code == 202:
-        return update(job["name"], state="running", generation_id=res.json()["id"])
-    error, wait = res.json()["error"], float(res.headers.get("Retry-After", 10))
+        return update(job["name"], state="running", generation_id=answer["id"])
+    error, wait = answer["error"], float(res.headers.get("Retry-After", 10))
     if res.status_code in (429, 500):
         update(job["name"], not_before=time.time() + wait, detail=error["message"])
     elif error.get("retryable", res.status_code in (502, 503)):
@@ -117,7 +119,7 @@ Stop it at any moment and run it again: it goes on with the clips already starte
 ## The three rules in it
 
 1. **The id goes to the database before anything else.** A restart then polls. It does not submit again.
-2. **One `Idempotency-Key` for each attempt**, made from the job's own name. If the process dies between the request and the write, the next run sends the same key and gets the same generation back.
+2. **The `Idempotency-Key` changes only after a clip that failed.** It is the job's own name, and after a failure that clip's id beside it. If the answer is lost, or the process dies before the write, the next try sends the same key and gets the same generation back. A new key there could pay for a second clip.
 3. **A new attempt only when `retryable` says so.** A refused prompt sent three times is refused three times.
 
 ## With Celery, BullMQ, Sidekiq or SQS
@@ -126,7 +128,7 @@ The same shape, in two kinds of job. Do not hold a worker for the length of a re
 
 | Job | What it does |
 | --- | --- |
-| `submit` | POST with the key `job id + attempt`, store the generation's id, queue a `check` in 5 seconds |
+| `submit` | POST with the job's id as the key, or `job id + failed clip's id` after a failure. Store the generation's id, queue a `check` in 5 seconds |
 | `check` | GET the id once. Ended: store the clip. Not ended: queue itself again in 5 seconds |
 
 With a [webhook](polling-and-webhooks.md#be-told-webhook_url) there is no `check` at all. Keep one slow sweep over clips with no ending yet, for the day your receiver was down.

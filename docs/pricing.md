@@ -144,12 +144,12 @@ Whole seconds of video $10 buys. From [`/v1/models`](https://loopling.ai/v1/mode
 | Seedance 2.0 Fast | 480p | $0.0562 | $0.0375 | 33% |
 | Seedance 2.0 Fast | 720p | $0.1210 | $0.0810 | 33% |
 
-US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027; the official prices from the makers' own pages, read December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027; the official prices from the makers' own pages.
 <!-- prices:end -->
 
 ## With a reference video, an extend or an edit
 
-A video you send is billed too, at another rate:
+A video you send as a reference, or to edit, is billed too, at another rate:
 
 <!-- prices:start table models=seedance-2.6*,seedance-2.5*,seedance-2.0* rate=with_video -->
 | Model | `model` | 480p | 720p | 1080p | 4K | Length |
@@ -168,7 +168,7 @@ US dollars per billed second with a reference video, audio included. From [`/v1/
 | You send | Seconds billed |
 | --- | --- |
 | Reference videos | The clip + the references' seconds. They count as at least two thirds of the clip |
-| An extend | The new seconds + the source's last 2 seconds, counted as at least two thirds of the new ones |
+| An extend | The new seconds alone, at the price of any clip |
 | An edit | The source's seconds + the result's |
 
 An example: a 5-second clip at 720p on `seedance-2.0` with a 10-second reference video bills 15 seconds, <!-- prices:start cost model=seedance-2.0 resolution=720p seconds=15 rate=with_video -->$1.08<!-- prices:end -->.

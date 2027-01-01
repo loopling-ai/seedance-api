@@ -30,10 +30,14 @@ res = requests.post(
 if res.status_code != 202:
     raise SystemExit(res.text)  # the error says which field to fix
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 # 2. Poll every 5 seconds
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":
@@ -111,12 +115,13 @@ if (res.status !== 202) throw new Error(generation.error.message)
 console.log(generation.id)
 ```
 
-`duration` is the new seconds. **The file you get is the new footage alone**, picking up where the source ends.
+`duration` is the new seconds. **The file you get is the new footage alone**, and it opens on the source's last frame. The source's sound is not read: describe a voice or music that should go on in `prompt`.
 
 ## Join the two into one file
 
+`source.mp4` is the clip you sent, `next.mp4` the one you got back.
+
 ```bash
-# source.mp4 is the clip you sent, next.mp4 the one you got back.
 ffmpeg -i source.mp4 -i next.mp4 -filter_complex \
   "[1:v][0:v]scale2ref=w=iw:h=ih[next][source];[source]fps=24,setsar=1[a];[next]fps=24,setsar=1[b];[a][0:a][b][1:a]concat=n=2:v=1:a=1[v][s]" \
   -map "[v]" -map "[s]" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac joined.mp4
@@ -151,10 +156,14 @@ res = requests.post(
 if res.status_code != 202:
     raise SystemExit(res.text)  # the error says which field to fix
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 # 2. Poll every 5 seconds
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":
@@ -270,21 +279,19 @@ With a task, `aspect_ratio` follows the source, as the nearest fixed ratio. Send
 | --- | --- | --- |
 | Format | MP4 or MOV with a picture | The same |
 | Up to | 200 MB | 50 MB |
-| At least | 1.8 s, or 2 s on 2.6 and 2.6 Flash | The model's shortest clip, 4 s |
+| At least | – | The model's shortest clip, 4 s |
 | At most | – | The model's longest clip: 30 s, or 15 s on the 2.0 models |
 | Where | A public `http` or `https` link, or [a file id](upload-files.md) | The same |
 
 ## What it costs
 
-Both bill at the with-reference rate.
-
-- **Extend**: the new seconds, plus the source's last 2 seconds, counted as at least two thirds of the new ones. The source's full length does not matter.
-- **Edit**: the source's seconds plus the result's, so about twice the source.
+- **Extend**: the new seconds alone, at the price of any clip. The source's length does not matter.
+- **Edit**: the source's seconds plus the result's, so about twice the source, at the with-reference rate.
 
 | | Seconds billed | Seedance 2.6 Flash, 720p | Seedance 2.6, 1080p |
 | --- | --- | ---: | ---: |
-| Extend any clip by 5 s | 5 + 4 | <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=9 rate=with_video -->$0.42<!-- prices:end --> | <!-- prices:start cost model=seedance-2.6 resolution=1080p seconds=9 rate=with_video -->$2.60<!-- prices:end --> |
-| Extend any clip by 10 s | 10 + 7 | <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=17 rate=with_video -->$0.80<!-- prices:end --> | <!-- prices:start cost model=seedance-2.6 resolution=1080p seconds=17 rate=with_video -->$4.90<!-- prices:end --> |
+| Extend any clip by 5 s | 5 | <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=5 -->$0.40<!-- prices:end --> | <!-- prices:start cost model=seedance-2.6 resolution=1080p seconds=5 -->$2.40<!-- prices:end --> |
+| Extend any clip by 10 s | 10 | <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=10 -->$0.79<!-- prices:end --> | <!-- prices:start cost model=seedance-2.6 resolution=1080p seconds=10 -->$4.79<!-- prices:end --> |
 | Edit an 8 s clip | 8 + 8 | <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=16 rate=with_video -->$0.75<!-- prices:end --> | <!-- prices:start cost model=seedance-2.6 resolution=1080p seconds=16 rate=with_video -->$4.61<!-- prices:end --> |
 
 ## When it is refused
@@ -295,7 +302,7 @@ Both bill at the with-reference rate.
 | `missing_prompt` | Say what happens next, or what changes. |
 | `unsupported_parameter` on `video_url` | You sent a clip with no `task`. To guide a new clip with a video, use `reference_video_urls`. |
 | `unsupported_parameter` on `duration` | An edit has its source's length. Leave `duration` out. |
-| `conflicting_references` | No frames and no `reference_video_urls` with a task. |
+| `conflicting_references` | With a task, no frames and no `reference_video_urls`. With an extend, no reference of any kind. |
 | `source_unreachable` | The link did not give us the file, or it is over the size above. |
 | `source_too_short`, `source_too_long` | Trim the clip into the lengths above. |
 

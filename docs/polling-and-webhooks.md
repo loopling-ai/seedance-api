@@ -18,6 +18,9 @@ HEADERS = {"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"}
 def wait_for_clip(generation_id: str) -> dict:
     while True:
         res = requests.get(f"https://loopling.ai/v1/video/generations/{generation_id}", headers=HEADERS)
+        if res.status_code >= 429:  # on a 429 or a 5xx, read again
+            time.sleep(5)
+            continue
         res.raise_for_status()
         gen = res.json()
         if gen["status"] == "succeeded":
@@ -38,6 +41,10 @@ const headers = { Authorization: `Bearer ${process.env.LOOPLING_API_KEY}` }
 async function waitForClip(id) {
   for (;;) {
     const res = await fetch(`https://loopling.ai/v1/video/generations/${id}`, { headers })
+    if (res.status >= 429) { // on a 429 or a 5xx, read again
+      await new Promise((r) => setTimeout(r, 5000))
+      continue
+    }
     const gen = await res.json()
     if (!res.ok) throw new Error(gen.error.message)
     if (gen.status === 'succeeded') return gen.video

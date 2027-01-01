@@ -18,7 +18,11 @@ for model in ("seedance-2.6-flash", "seedance-2.5-flash", "seedance-2.0-mini"):
 while running:
     time.sleep(5)
     for model, generation_id in list(running.items()):
-        gen = requests.get(f"{API}/{generation_id}", headers=HEADERS).json()
+        poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+        if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+            continue
+        poll.raise_for_status()
+        gen = poll.json()
         if gen["status"] in ("queued", "running"):
             continue
         del running[model]

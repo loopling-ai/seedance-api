@@ -127,7 +127,11 @@ API = "https://loopling.ai/v1/video/generations"
 
 async def follow(client: httpx.AsyncClient, generation_id: str) -> dict:
     while True:
-        gen = (await client.get(f"{API}/{generation_id}")).raise_for_status().json()
+        poll = await client.get(f"{API}/{generation_id}")
+        if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+            await asyncio.sleep(5)
+            continue
+        gen = poll.raise_for_status().json()
         if gen["status"] not in ("queued", "running"):
             return gen
         await asyncio.sleep(5)

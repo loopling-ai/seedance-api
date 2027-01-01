@@ -26,10 +26,14 @@ res = requests.post(
 if res.status_code != 202:
     raise SystemExit(res.text)  # the error says which field to fix
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 # 2. Poll every 5 seconds
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":

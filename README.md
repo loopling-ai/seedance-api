@@ -54,7 +54,7 @@ US dollars per second of video, audio included. From [`/v1/models`](https://loop
 
 What a video costs at each length: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing), [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing) and [Seedance 2.0 API pricing](https://loopling.ai/developers/guides/seedance-2.0-api-pricing).
 
-Text to video and image to video cost the same. A failed clip costs nothing. A reference video, an extend and an edit bill at [another rate](docs/pricing.md#with-a-reference-video-an-extend-or-an-edit).
+Text to video and image to video cost the same. A failed clip costs nothing. A reference video and an edit bill at [another rate](docs/pricing.md#with-a-reference-video-an-extend-or-an-edit), an extend its new seconds alone.
 
 ## Quickstart
 
@@ -62,9 +62,16 @@ Text to video and image to video cost the same. A failed clip costs nothing. A r
 
 Add our MCP server, sign in with your browser, and ask for a clip in the chat, from words or from your own picture. You need no API key, only one top-up, from $10.
 
+Claude Code: run this in a terminal, then type `/mcp` in Claude Code, pick loopling and sign in.
+
 ```bash
-claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
-codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp
+```
+
+Codex: run this in a terminal, then sign in on the page it opens.
+
+```bash
+codex mcp add loopling --url https://loopling.ai/mcp
 ```
 
 Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
@@ -77,12 +84,10 @@ Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video ge
 
 ### curl
 
-```bash
-# Text to video. Needs LOOPLING_API_KEY, curl and jq.
-API=https://loopling.ai/v1/video/generations
+It submits, prints the id, reads the status every 5 seconds, then saves the MP4. After a 429, a 5xx or a lost connection it reads again. It needs `curl` and `jq`. Stopped it early? The clip is still made: [read it by its id](https://loopling.ai/developers/docs/get-video-generation).
 
-# 1. Submit and keep the id
-R=$(curl -s $API \
+```bash
+R=$(curl -sS https://loopling.ai/v1/video/generations \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -92,19 +97,23 @@ R=$(curl -s $API \
     "resolution": "720p",
     "duration": 5
   }')
-ID=$(echo "$R" | jq -r '.id // empty')
-[ -n "$ID" ] || { echo "$R"; exit 1; }
+ID=$(printf '%s' "$R" | jq -r '.id // empty')
+echo "${ID:-$R}"
 
-# 2. Poll every 5 seconds
-while :; do
-  S=$(curl -s "$API/$ID" -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r '.status // .error.message')
-  case $S in queued | running) sleep 5 ;; *) break ;; esac
+s=${ID:+queued}
+while [ "$s" = queued ] || [ "$s" = running ]; do
+  sleep 5
+  R=$(curl -sS -w '%{http_code}' https://loopling.ai/v1/video/generations/$ID \
+    -H "Authorization: Bearer $LOOPLING_API_KEY")
+  case "$R" in *429|*5??) continue ;; esac
+  s=$(printf '%s' "${R%???}" | jq -r '.error.message // .status')
+  s=${s:-running}
 done
-[ "$S" = succeeded ] || { echo "Generation $ID ended: $S"; exit 1; }
 
-# 3. Download
-curl -fsL "$API/$ID/content" -H "Authorization: Bearer $LOOPLING_API_KEY" -o tram.mp4
-echo "Saved tram.mp4"
+[ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -o tram.mp4
+[ -z "$ID" ] || [ "$s" = succeeded ] || echo "Generation $ID ended: $s"
 ```
 
 ### Python
@@ -134,10 +143,14 @@ res = requests.post(
 if res.status_code != 202:
     raise SystemExit(res.text)  # the error says which field to fix
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 # 2. Poll every 5 seconds
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":
@@ -175,11 +188,16 @@ const res = await fetch(API, {
 })
 const generation = await res.json()
 if (res.status !== 202) throw new Error(generation.error.message)
+console.log('Submitted', generation.id)
 
 // 2. Poll every 5 seconds
 let gen
 for (;;) {
   const poll = await fetch(`${API}/${generation.id}`, { headers })
+  if (poll.status >= 429) { // on a 429 or a 5xx, read again
+    await new Promise((r) => setTimeout(r, 5000))
+    continue
+  }
   gen = await poll.json()
   if (!poll.ok) throw new Error(gen.error.message)
   if (gen.status === 'succeeded') break

@@ -1,9 +1,6 @@
 #!/bin/bash
 # Text to video. Needs LOOPLING_API_KEY, curl and jq.
-API=https://loopling.ai/v1/video/generations
-
-# 1. Submit and keep the id
-R=$(curl -s $API \
+R=$(curl -sS https://loopling.ai/v1/video/generations \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -13,16 +10,20 @@ R=$(curl -s $API \
     "resolution": "720p",
     "duration": 5
   }')
-ID=$(echo "$R" | jq -r '.id // empty')
-[ -n "$ID" ] || { echo "$R"; exit 1; }
+ID=$(printf '%s' "$R" | jq -r '.id // empty')
+echo "${ID:-$R}"
 
-# 2. Poll every 5 seconds
-while :; do
-  S=$(curl -s "$API/$ID" -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r '.status // .error.message')
-  case $S in queued | running) sleep 5 ;; *) break ;; esac
+s=${ID:+queued}
+while [ "$s" = queued ] || [ "$s" = running ]; do
+  sleep 5
+  R=$(curl -sS -w '%{http_code}' https://loopling.ai/v1/video/generations/$ID \
+    -H "Authorization: Bearer $LOOPLING_API_KEY")
+  case "$R" in *429|*5??) continue ;; esac
+  s=$(printf '%s' "${R%???}" | jq -r '.error.message // .status')
+  s=${s:-running}
 done
-[ "$S" = succeeded ] || { echo "Generation $ID ended: $S"; exit 1; }
 
-# 3. Download
-curl -fsL "$API/$ID/content" -H "Authorization: Bearer $LOOPLING_API_KEY" -o tram.mp4
-echo "Saved tram.mp4"
+[ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -o tram.mp4
+[ -z "$ID" ] || [ "$s" = succeeded ] || echo "Generation $ID ended: $s"
